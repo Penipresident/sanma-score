@@ -97,6 +97,11 @@
     color: var(--text);
   }
 
+  .rule-tie-note {
+    color: var(--danger);
+    font-weight: 700;
+  }
+
   .top-bar {
     display: flex;
     align-items: center;
@@ -555,7 +560,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "sanma_score_app_v5";
+const STORAGE_KEY = "sanma_score_app_v6";
 
 const defaultRules = {
   startScore: 35000,
@@ -624,7 +629,8 @@ function renderRuleBar() {
   const okaStr = oka >= 0 ? `+${oka}` : `${oka}`;
   document.getElementById("current-rule-bar").innerHTML =
     `<strong>${r.startScore.toLocaleString()}</strong>持ち / <strong>${r.returnScore.toLocaleString()}</strong>返し（オカ ${okaStr}pt） / ` +
-    `ウマ <strong>${r.uma[0]}・${r.uma[1]}・${r.uma[2]}</strong> / 五捨六入 / トビ <strong>±${r.tobiPt}</strong>（同点は上優先）`;
+    `ウマ <strong>${r.uma[0]}・${r.uma[1]}・${r.uma[2]}</strong> / 五捨六入 / トビ <strong>±${r.tobiPt}</strong> ` +
+    `<span class="rule-tie-note">（同点時、上位者を上に設定）</span>`;
 }
 
 function todayStr() {
@@ -667,7 +673,6 @@ function getTobiDelta(rows, idx) {
   return 0;
 }
 
-// 同点の場合は画面上でより上に表示されているプレイヤー（a.idx < b.idx）を上位にする
 function calculateGamePoints(rows) {
   const scores = rows.map(r => parseRawScore(r));
   if (scores.some(s => s === null)) {
