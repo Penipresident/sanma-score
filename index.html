@@ -30,13 +30,13 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding-bottom: 48px;
+    padding-bottom: 56px;
   }
 
   .container {
     max-width: 720px;
     margin: 0 auto;
-    padding: 16px;
+    padding: 14px;
   }
 
   header {
@@ -44,11 +44,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
   }
 
   h1 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     margin: 0;
     font-weight: 700;
   }
@@ -66,7 +67,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     position: sticky;
     top: 0;
     z-index: 20;
@@ -75,13 +76,13 @@
   }
 
   .tab-btn {
-    padding: 10px 8px;
+    padding: 11px 8px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--muted);
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     cursor: pointer;
     transition: all 0.15s ease;
   }
@@ -96,7 +97,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 16px;
+    padding: 14px;
     margin-bottom: 14px;
   }
 
@@ -108,6 +109,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
   .row-between {
@@ -132,7 +134,7 @@
     color: var(--muted);
     font-size: 0.78rem;
     font-weight: 700;
-    padding: 5px 10px;
+    padding: 6px 10px;
     border-radius: 6px;
     cursor: pointer;
   }
@@ -147,73 +149,77 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
-  .player-top {
+  .player-top-row {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 8px;
-    margin-bottom: 8px;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 10px;
+    align-items: center;
   }
 
   select, input[type="text"], input[type="number"], input[type="date"] {
     width: 100%;
-    padding: 9px 10px;
-    border-radius: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 
-  .score-row {
+  .score-wrap {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 6px;
-  }
-
-  .sign-btn {
-    min-width: 44px;
-    height: 40px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
   }
 
   .score-input {
-    font-size: 1.1rem !important;
-    font-weight: 700;
+    font-size: 1.35rem !important;
+    font-weight: 800;
     text-align: right;
+    padding: 10px 54px 10px 12px !important;
+    height: 48px;
   }
 
-  .unit-hint {
-    font-size: 0.8rem;
+  .unit-tag {
+    position: absolute;
+    right: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
     color: var(--muted);
-    white-space: nowrap;
+    pointer-events: none;
   }
 
-  .player-bottom {
+  .converted-note {
+    font-size: 0.76rem;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 4px;
+    min-height: 1.1em;
+  }
+
+  .player-bottom-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
     flex-wrap: wrap;
   }
 
-  .tobi-group {
+  .control-group {
     display: flex;
+    align-items: center;
     gap: 6px;
     flex-wrap: wrap;
   }
 
-  .tobi-btn {
-    padding: 5px 10px;
+  .action-pill {
+    padding: 7px 10px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--card);
@@ -223,21 +229,28 @@
     cursor: pointer;
   }
 
-  .tobi-btn.active-win {
+  .action-pill.sign-minus {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: var(--amber);
+    color: #fcd34d;
+  }
+
+  .action-pill.active-win {
     background: rgba(16, 185, 129, 0.2);
     border-color: var(--accent);
     color: #6ee7b7;
   }
 
-  .tobi-btn.active-lose {
+  .action-pill.active-lose {
     background: rgba(239, 68, 68, 0.2);
     border-color: var(--danger);
     color: #fca5a5;
   }
 
   .preview-pt {
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: 1rem;
+    font-weight: 800;
+    white-space: nowrap;
   }
 
   .plus { color: #34d399; }
@@ -247,9 +260,9 @@
   .btn {
     border: none;
     border-radius: 10px;
-    padding: 10px 14px;
+    padding: 12px 14px;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     cursor: pointer;
   }
 
@@ -288,9 +301,9 @@
   }
 
   .sum-banner {
-    font-size: 0.82rem;
-    padding: 8px 12px;
-    border-radius: 8px;
+    font-size: 0.86rem;
+    padding: 10px 12px;
+    border-radius: 10px;
     background: var(--card-2);
     border: 1px solid var(--border);
     margin-top: 8px;
@@ -374,6 +387,13 @@
 
   .muted { color: var(--muted); }
   .hidden { display: none; }
+
+  @media (max-width: 480px) {
+    .player-top-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -395,7 +415,7 @@
       <div class="card-title">
         <span id="form-mode-label">新規半荘の入力</span>
         <div class="mode-switch">
-          <button type="button" class="mode-btn active" id="mode-hundred">00省略(452→45200)</button>
+          <button type="button" class="mode-btn active" id="mode-thousand">000省略(45→45000)</button>
           <button type="button" class="mode-btn" id="mode-exact">そのまま入力</button>
         </div>
       </div>
@@ -470,7 +490,7 @@
     <div class="card">
       <div class="card-title">💴 レート設定（1ptあたりの金額）</div>
       <p class="muted" style="font-size: 0.82rem; margin-top: 0;">
-        例：1pt＝50円（いわゆる点5相当の目安）や 1pt＝100円 など任意に設定できます。0円にするとポイント表示のみになります。
+        例：1pt＝50円（点5相当の目安）や 1pt＝100円 など任意に設定できます。0円にするとポイント表示のみになります。
       </p>
       <div style="display: flex; gap: 8px; align-items: center;">
         <span class="muted">1pt ＝</span>
@@ -488,7 +508,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "sanma_score_app_v1";
+const STORAGE_KEY = "sanma_score_app_v2";
 const START_SCORE = 35000;
 const RETURN_SCORE = 40000;
 const TOTAL_SCORE = START_SCORE * 3; // 105000
@@ -498,8 +518,8 @@ const TOBI_PT = 10;
 
 const defaultState = {
   members: ["プレイヤーA", "プレイヤーB", "プレイヤーC"],
-  rate: 50, // 1pt = 50円
-  omitHundred: true,
+  rate: 50,
+  omitThousand: true, // 000省略（45 -> 45,000）をデフォルト
   games: []
 };
 
@@ -507,7 +527,6 @@ let state = loadState();
 let editingGameId = null;
 let currentScope = "all";
 
-// 入力フォーム一時状態（3人分）
 let formRows = [
   { member: state.members[0] || "", rawInput: "", sign: 1, tobi: "none" },
   { member: state.members[1] || "", rawInput: "", sign: 1, tobi: "none" },
@@ -522,6 +541,7 @@ function loadState() {
     return {
       ...structuredClone(defaultState),
       ...parsed,
+      omitThousand: typeof parsed.omitThousand === "boolean" ? parsed.omitThousand : true,
       members: Array.isArray(parsed.members) && parsed.members.length ? parsed.members : defaultState.members,
       games: Array.isArray(parsed.games) ? parsed.games : []
     };
@@ -542,12 +562,11 @@ function todayStr() {
   return `${y}-${m}-${day}`;
 }
 
-// 五捨六入（100点単位の端数：500点以下切り捨て、600点以上切り上げ -> 1000点単位に丸める）
 function gosharyakunyuToThousands(score) {
   const sign = score < 0 ? -1 : 1;
   const abs = Math.abs(score);
   const thousands = Math.floor(abs / 1000);
-  const rem = abs % 1000; // 0..900
+  const rem = abs % 1000;
   const roundedThousands = rem >= 600 ? thousands + 1 : thousands;
   return sign * roundedThousands;
 }
@@ -556,7 +575,7 @@ function parseRawScore(row) {
   if (row.rawInput === "" || row.rawInput === "-") return null;
   const num = Number(row.rawInput);
   if (Number.isNaN(num)) return null;
-  const absVal = state.omitHundred ? Math.abs(num) * 100 : Math.abs(num);
+  const absVal = state.omitThousand ? Math.abs(num) * 1000 : Math.abs(num);
   const signedNum = num < 0 ? -absVal : row.sign * absVal;
   return signedNum;
 }
@@ -567,30 +586,26 @@ function calculateGamePoints(rows) {
     return { valid: false, scores };
   }
 
-  // 順位決定（同点は入力順を優先しつつスコア降順）
   const indexed = scores.map((score, idx) => ({ idx, score }));
   indexed.sort((a, b) => b.score - a.score || a.idx - b.idx);
 
   const rankMap = new Array(3);
   indexed.forEach((item, pos) => {
-    rankMap[item.idx] = pos; // 0: 1着, 1: 2着, 2: 3着
+    rankMap[item.idx] = pos;
   });
 
-  // 基本ポイント（返し点40,000基準の千点単位 + ウマ）
   const rawPts = scores.map((score, idx) => {
     const diffThousands = gosharyakunyuToThousands(score - RETURN_SCORE);
     const uma = UMA[rankMap[idx]];
     return diffThousands + uma;
   });
 
-  // トップにオカ（+15pt）加算＆端数調整で合計0に合わせる
   const topIdx = indexed[0].idx;
   rawPts[topIdx] += OKA;
 
   const sumBeforeAdjust = rawPts.reduce((a, b) => a + b, 0);
   rawPts[topIdx] -= sumBeforeAdjust;
 
-  // トビ賞（飛ばし +10 / トビ -10）を加算
   const finalPts = rawPts.map((pt, idx) => {
     let tobiDelta = 0;
     if (rows[idx].tobi === "win") tobiDelta += TOBI_PT;
@@ -617,7 +632,6 @@ function ptClass(pt) {
   return "zero";
 }
 
-// ==================== UI描画 ====================
 function renderAll() {
   renderModeButtons();
   renderPlayerInputs();
@@ -626,8 +640,8 @@ function renderAll() {
 }
 
 function renderModeButtons() {
-  document.getElementById("mode-hundred").classList.toggle("active", state.omitHundred);
-  document.getElementById("mode-exact").classList.toggle("active", !state.omitHundred);
+  document.getElementById("mode-thousand").classList.toggle("active", state.omitThousand);
+  document.getElementById("mode-exact").classList.toggle("active", !state.omitThousand);
 }
 
 function renderPlayerInputs() {
@@ -643,25 +657,43 @@ function renderPlayerInputs() {
       .map(m => `<option value="${escapeHtml(m)}" ${row.member === m ? "selected" : ""}>${escapeHtml(m)}</option>`)
       .join("");
 
+    const parsedScore = parseRawScore(row);
+    const convertedText = parsedScore !== null
+      ? `素点: ${parsedScore.toLocaleString()}点`
+      : (state.omitThousand ? "千単位で入力（例: 45 → 45,000点）" : "素点をそのまま入力");
+
     const ptText = calc.valid ? formatPt(calc.finalPts[idx]) + "pt" : "-- pt";
     const ptCls = calc.valid ? ptClass(calc.finalPts[idx]) : "zero";
     const rankText = calc.valid ? `【${calc.rankMap[idx] + 1}着】` : "";
+    const isMinus = row.sign < 0 || (row.rawInput !== "" && Number(row.rawInput) < 0);
 
     box.innerHTML = `
-      <div class="player-top">
+      <div class="player-top-row">
         <select data-idx="${idx}" class="member-select">
           ${memberOptions}
         </select>
-        <div class="score-row">
-          <button type="button" class="sign-btn" data-idx="${idx}">±</button>
-          <input type="number" step="any" class="score-input" data-idx="${idx}" placeholder="${state.omitHundred ? "例: 452" : "例: 45200"}" value="${escapeHtml(row.rawInput)}" />
-          <span class="unit-hint">${state.omitHundred ? "×100" : "点"}</span>
+        <div>
+          <div class="score-wrap">
+            <input type="number" step="any" class="score-input" data-idx="${idx}"
+              placeholder="${state.omitThousand ? "例: 45" : "例: 45000"}"
+              value="${escapeHtml(row.rawInput)}" />
+            <span class="unit-tag">${state.omitThousand ? "×1000" : "点"}</span>
+          </div>
+          <div class="converted-note">${convertedText}</div>
         </div>
       </div>
-      <div class="player-bottom">
-        <div class="tobi-group">
-          <button type="button" class="tobi-btn ${row.tobi === "win" ? "active-win" : ""}" data-idx="${idx}" data-tobi="win">飛ばした +10</button>
-          <button type="button" class="tobi-btn ${row.tobi === "lose" ? "active-lose" : ""}" data-idx="${idx}" data-tobi="lose">飛んだ -10</button>
+
+      <div class="player-bottom-row">
+        <div class="control-group">
+          <button type="button" class="action-pill ${isMinus ? "sign-minus" : ""}" data-idx="${idx}" data-action="sign">
+            ${isMinus ? "− マイナス" : "+ プラス"}
+          </button>
+          <button type="button" class="action-pill ${row.tobi === "win" ? "active-win" : ""}" data-idx="${idx}" data-tobi="win">
+            飛ばした +10
+          </button>
+          <button type="button" class="action-pill ${row.tobi === "lose" ? "active-lose" : ""}" data-idx="${idx}" data-tobi="lose">
+            飛んだ -10
+          </button>
         </div>
         <div class="preview-pt ${ptCls}">${rankText} ${ptText}</div>
       </div>
@@ -669,7 +701,6 @@ function renderPlayerInputs() {
     container.appendChild(box);
   });
 
-  // 素点合計表示
   const sumEl = document.getElementById("sum-status");
   const parsed = formRows.map(parseRawScore);
   const enteredSum = parsed.reduce((acc, v) => acc + (v || 0), 0);
@@ -684,7 +715,6 @@ function renderPlayerInputs() {
     sumEl.textContent = `現在の入力合計: ${enteredSum.toLocaleString()} / 105,000`;
   }
 
-  // イベント紐付け
   container.querySelectorAll(".member-select").forEach(el => {
     el.addEventListener("change", e => {
       const i = Number(e.target.dataset.idx);
@@ -692,7 +722,7 @@ function renderPlayerInputs() {
     });
   });
 
-  container.querySelectorAll(".sign-btn").forEach(el => {
+  container.querySelectorAll('[data-action="sign"]').forEach(el => {
     el.addEventListener("click", e => {
       const i = Number(e.target.dataset.idx);
       formRows[i].sign *= -1;
@@ -715,7 +745,7 @@ function renderPlayerInputs() {
     });
   });
 
-  container.querySelectorAll(".tobi-btn").forEach(el => {
+  container.querySelectorAll(".action-pill[data-tobi]").forEach(el => {
     el.addEventListener("click", e => {
       const i = Number(e.target.dataset.idx);
       const clicked = e.target.dataset.tobi;
@@ -748,7 +778,6 @@ function renderStatsTab() {
   const targetGames = getFilteredGames();
   document.getElementById("game-count-label").textContent = `${targetGames.length}半荘`;
 
-  // 集計マップ
   const statsMap = new Map();
   const ensureMember = name => {
     if (!statsMap.has(name)) {
@@ -757,7 +786,7 @@ function renderStatsTab() {
         pt: 0,
         games: 0,
         rankSum: 0,
-        ranks: [0, 0, 0], // 1着, 2着, 3着
+        ranks: [0, 0, 0],
         tobiWin: 0,
         tobiLose: 0
       });
@@ -806,10 +835,7 @@ function renderStatsTab() {
     }).join("");
   }
 
-  // 精算ガイド計算（最小受け渡し回数）
   renderSettlement(sortedStats.filter(s => s.games > 0));
-
-  // 対局日ごとの履歴
   renderHistory(targetGames);
 }
 
@@ -820,7 +846,6 @@ function renderSettlement(players) {
     return;
   }
 
-  // ポイントベース＆金額ベース両方計算
   const debtors = players
     .filter(p => p.pt < 0)
     .map(p => ({ name: p.name, amount: Math.abs(p.pt) }))
@@ -915,7 +940,6 @@ function renderSettingsTab() {
   document.getElementById("rate-input").value = state.rate;
 }
 
-// ==================== 操作アクション ====================
 function switchTab(tabName) {
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
@@ -938,7 +962,7 @@ function autofillThirdPlayer() {
   const sumTwo = parsed.reduce((acc, v) => acc + (v || 0), 0);
   const remaining = TOTAL_SCORE - sumTwo;
 
-  const displayVal = state.omitHundred ? Math.round(remaining / 100) : remaining;
+  const displayVal = state.omitThousand ? Math.round(remaining / 1000) : remaining;
   formRows[targetIdx].rawInput = String(displayVal);
   formRows[targetIdx].sign = remaining < 0 ? -1 : 1;
   renderPlayerInputs();
@@ -1021,8 +1045,8 @@ window.editGame = function(id) {
   document.getElementById("btn-cancel-edit").classList.remove("hidden");
 
   formRows = target.results.map(r => {
-    const val = state.omitHundred
-      ? String(Math.round(r.score / 100))
+    const val = state.omitThousand
+      ? String(Math.round(r.score / 1000))
       : String(r.score);
     return {
       member: r.member,
@@ -1067,33 +1091,32 @@ function escapeJs(str) {
   return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 }
 
-// ==================== 初期化・イベント ====================
 document.getElementById("game-date").value = todayStr();
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
 
-document.getElementById("mode-hundred").addEventListener("click", () => {
-  if (state.omitHundred) return;
+document.getElementById("mode-thousand").addEventListener("click", () => {
+  if (state.omitThousand) return;
   formRows.forEach(r => {
     if (r.rawInput !== "" && !Number.isNaN(Number(r.rawInput))) {
-      r.rawInput = String(Math.round(Number(r.rawInput) / 100));
+      r.rawInput = String(Math.round(Number(r.rawInput) / 1000));
     }
   });
-  state.omitHundred = true;
+  state.omitThousand = true;
   saveState();
   renderAll();
 });
 
 document.getElementById("mode-exact").addEventListener("click", () => {
-  if (!state.omitHundred) return;
+  if (!state.omitThousand) return;
   formRows.forEach(r => {
     if (r.rawInput !== "" && !Number.isNaN(Number(r.rawInput))) {
-      r.rawInput = String(Math.round(Number(r.rawInput) * 100));
+      r.rawInput = String(Math.round(Number(r.rawInput) * 1000));
     }
   });
-  state.omitHundred = false;
+  state.omitThousand = false;
   saveState();
   renderAll();
 });
