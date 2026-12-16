@@ -763,7 +763,7 @@ function buildPlayerInputsDom() {
 
       <div class="player-sub-row">
         <div class="control-group">
-          <button type="button" class="action-pill" data-idx="${idx}" data-action="sign">+/-</button>
+          <button type="button" class="action-pill" data-idx="${idx}" data-action="sign" aria-pressed="false" title="素点のプラス／マイナスを切り替えます">± マイナス切替</button>
           <button type="button" class="action-pill" data-idx="${idx}" data-tobi="win" id="tobi-win-${idx}">飛ばした +${state.rules.tobiPt}</button>
           <button type="button" class="action-pill" data-idx="${idx}" data-tobi="lose" id="tobi-lose-${idx}">飛んだ -${state.rules.tobiPt}</button>
         </div>
@@ -825,8 +825,9 @@ function updateLiveCalculation() {
     const isMinus = row.sign < 0 || (row.rawInput !== "" && Number(row.rawInput) < 0);
     const signBtn = document.querySelector(`[data-action="sign"][data-idx="${idx}"]`);
     if (signBtn) {
-      signBtn.textContent = isMinus ? "+/- (−)" : "+/- (+)";
+      signBtn.textContent = isMinus ? "± マイナス中" : "± マイナス切替";
       signBtn.classList.toggle("sign-minus", isMinus);
+      signBtn.setAttribute("aria-pressed", String(isMinus));
     }
 
     const winBtn = document.getElementById(`tobi-win-${idx}`);
@@ -1142,6 +1143,35 @@ function saveGame() {
   if (!calc.valid) {
     alert("3人全員の素点を入力してください。");
     return;
+  }
+
+  // pt合計が0でない場合（飛んだ／飛ばしたの片側付けなど）は記録させない
+  const ptSum = Number(calc.finalPts.reduce((a, b) => a + b, 0).toFixed(1));
+  if (ptSum !== 0) {
+    const winCount = formRows.filter(r => r.tobi === "win").length;
+    const loseCount = formRows.filter(r => r.tobi === "lose").length;
+    alert(
+      `pt合計が ${ptSum > 0 ? "+" : ""}${ptSum}pt で、0になっていません。\n` +
+      `「飛んだ」${loseCount}人／「飛ばした」${winCount}人の付け方を確認してください。\n` +
+      `このままでは精算が合わないため、記録できません。`
+    );
+    return;
+  }
+
+  // 同点の場合、順位は入力順で決まるため、並び順を確認する
+  const tiedScores = calc.scores.filter((score, i) => calc.scores.indexOf(score) !== i);
+  if (tiedScores.length > 0) {
+    const tiedNames = formRows
+      .filter((r, i) => tiedScores.includes(calc.scores[i]))
+      .map(r => r.member)
+      .join("、");
+    const okTie = confirm(
+      `同点のプレイヤーがいます（${tiedNames}）。\n` +
+      `順位は入力順（上にある人ほど上位）で計算されます。\n` +
+      `上位者を上に並べていますか？\n\n` +
+      `OK：この並び順で記録する／キャンセル：並び直す`
+    );
+    if (!okTie) return;
   }
 
   const sumScore = calc.scores.reduce((a, b) => a + b, 0);
